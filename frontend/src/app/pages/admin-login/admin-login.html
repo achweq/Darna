@@ -1,0 +1,76 @@
+
+<section class="admin-login-page">
+  <div class="login-card">
+
+    <div class="login-icon">🍰</div>
+
+    <p class="eyebrow">DARNA MARKET · ADMINISTRATION</p>
+
+    <h1>Bienvenue, Admin !</h1>
+
+    <p class="description">
+      Connectez-vous pour gérer les commandes
+      et suivre l'activité de votre boutique.
+    </p>
+
+    <form #loginForm="ngForm" (ngSubmit)="login()">
+
+      <div class="form-group">
+        <label for="email">Adresse e-mail</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="admin@darnamarket.local"
+          autocomplete="username"
+          required
+          email
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Votre mot de passe"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error-message" role="alert">
+          ⚠️ {{ errorMessage() }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="login-btn"
+        [disabled]="loginForm.invalid || loading()"
+      >
+        @if (loading()) {
+          Connexion en cours...
+        } @else {
+          Se connecter
+        }
+      </button>
+
+    </form>
+
+    <div class="login-footer">
+      <span>🔒 Espace réservé aux administrateurs</span>
+    </div>
+
+    <a routerLink="/" class="back-link">
+      ← Retour à la boutique
+    </a>
+
+  </div>
+</section>

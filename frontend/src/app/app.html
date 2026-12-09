@@ -1,0 +1,114 @@
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sweet-navbar">
+  <div class="container">
+
+    <a class="navbar-brand logo" routerLink="/">
+      DarnaMarket<span>✦</span>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/">Accueil</a>
+
+      <a routerLink="/desserts">Desserts</a>
+
+      <a routerLink="/" fragment="about">
+        À propos
+      </a>
+
+      <a routerLink="/cart">
+        Panier 🛒 ({{ cartService.totalItems() }})
+      </a>
+
+      @if (isAdminLoggedIn()) {
+        <a routerLink="/admin/dashboard">
+          Dashboard
+        </a>
+
+        <a
+          href="#"
+          (click)="$event.preventDefault(); logoutAdmin()"
+        >
+          Déconnexion
+        </a>
+      } @else {
+        <a routerLink="/admin/login">
+          Connexion
+        </a>
+      }
+    </div>
+
+  </div>
+</nav>
+
+<!-- CONTENU DES PAGES -->
+<router-outlet></router-outlet>
+
+<!-- FOOTER PREMIUM -->
+<footer class="sweet-footer">
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <!-- MARQUE -->
+      <div class="footer-brand">
+        <h2>DarnaMarket<span>✦</span></h2>
+
+        <p>
+          Les pâtisseries et douceurs traditionnelles
+          tunisiennes, préparées avec savoir-faire
+          pour vos plus belles occasions.
+        </p>
+
+        <div class="footer-social">
+          <span>Le goût authentique de la Tunisie ✦</span>
+        </div>
+      </div>
+
+      <!-- NAVIGATION -->
+      <div class="footer-column">
+        <h3>Navigation</h3>
+
+        <a routerLink="/">Accueil</a>
+
+        <a routerLink="/desserts">Nos desserts</a>
+
+        <a routerLink="/" fragment="about">
+          À propos
+        </a>
+
+        <a routerLink="/cart">
+          Mon panier
+        </a>
+      </div>
+
+      <!-- INFORMATIONS -->
+      <div class="footer-column">
+        <h3>Informations</h3>
+
+        <p>Commande en ligne</p>
+        <p>Desserts gourmands</p>
+        <p>Une expérience simple et rapide</p>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="footer-column">
+        <h3>Contact</h3>
+
+        <p>Une question ou une suggestion ?</p>
+        <p>Contactez notre équipe DarnaMarket.</p>
+
+        <!-- Ajouter ici les coordonnées officielles -->
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 DarnaMarket. Tous droits réservés.</p>
+      <p>Fait avec passion ✦</p>
+    </div>
+
+  </div>
+
+</footer>

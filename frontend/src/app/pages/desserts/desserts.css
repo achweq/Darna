@@ -1,0 +1,261 @@
+
+:host {
+  display: block;
+  background: #FBF5EC;
+}
+
+/* EN-TÊTE */
+
+.desserts-hero {
+  padding: 85px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #FBF5EC, #F3E1DA);
+}
+
+.desserts-label {
+  color: #B05A34;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.desserts-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 58px);
+  color: #4A2C20;
+  margin: 20px 0;
+}
+
+.desserts-hero p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #7C655C;
+  line-height: 1.8;
+}
+
+/* CATALOGUE */
+
+.desserts-catalogue {
+  padding: 75px 0 110px;
+}
+
+.desserts-search {
+  max-width: 560px;
+  margin: 0 auto 28px;
+}
+
+.desserts-search input {
+  width: 100%;
+  padding: 16px 24px;
+  border: 1px solid #EADFD3;
+  border-radius: 35px;
+  background: white;
+  color: #4A2C20;
+  outline: none;
+}
+
+.desserts-search input:focus {
+  border-color: #C0673F;
+  box-shadow: 0 0 0 4px rgba(192,103,63,0.12);
+}
+
+/* FILTRES */
+
+.desserts-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+.desserts-filters button,
+.desserts-reset {
+  border: 1px solid #EADFD3;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #6B4A3A;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.desserts-filters button:hover,
+.desserts-reset:hover {
+  background: #F3E1DA;
+}
+
+.desserts-filters button.active {
+  background: #C0673F;
+  color: white;
+  border-color: #C0673F;
+}
+
+.desserts-results {
+  color: #8A736A;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* CARTES PRODUITS */
+
+.dessert-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #EFE3D8;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px rgba(74,44,32,0.07);
+  transition: 0.3s ease;
+}
+
+.dessert-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(74,44,32,0.12);
+}
+
+.dessert-card-image {
+  display: block;
+  height: 260px;
+  overflow: hidden;
+}
+
+.dessert-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.dessert-card:hover img {
+  transform: scale(1.05);
+}
+
+.dessert-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 25px;
+}
+
+.dessert-category {
+  color: #C0673F;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.dessert-card h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.dessert-card h2 a {
+  color: #4A2C20;
+  text-decoration: none;
+}
+
+.dessert-card h2 a:hover {
+  color: #C0673F;
+}
+
+.dessert-description {
+  color: #7C655C;
+  font-size: 14px;
+  line-height: 1.7;
+  flex: 1;
+}
+
+.dessert-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.dessert-card-bottom strong {
+  color: #4A2C20;
+  font-size: 21px;
+  white-space: nowrap;
+}
+
+.dessert-card-bottom button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 25px;
+  background: #F3E1DA;
+  color: #4A2C20;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dessert-card-bottom button:hover:not(:disabled) {
+  background: #C0673F;
+  color: white;
+}
+
+.dessert-card-bottom button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* NOTIFICATION */
+
+.desserts-notification {
+  position: fixed;
+  top: 90px;
+  right: 25px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background: white;
+  color: #4A2C20;
+  box-shadow: 0 10px 35px rgba(74,44,32,0.18);
+  border-left: 5px solid #C0673F;
+}
+
+.desserts-notification a {
+  color: #C0673F;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+  .desserts-hero {
+    padding: 55px 15px;
+  }
+
+  .desserts-catalogue {
+    padding: 50px 0 70px;
+  }
+
+  .dessert-card-image {
+    height: 240px;
+  }
+
+  .desserts-filters {
+    gap: 8px;
+  }
+
+  .desserts-filters button {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .desserts-notification {
+    left: 15px;
+    right: 15px;
+    flex-wrap: wrap;
+  }
+}

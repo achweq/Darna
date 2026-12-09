@@ -1,0 +1,131 @@
+
+<!-- NOTIFICATION PANIER -->
+@if (notification()) {
+  <div class="desserts-notification">
+    <span>✓ {{ notification() }}</span>
+    <a routerLink="/cart">Voir le panier</a>
+  </div>
+}
+
+<!-- EN-TÊTE -->
+<section class="desserts-hero">
+  <div class="container">
+    <span class="desserts-label">LA COLLECTION DARNA MARKET</span>
+    <h1>Nos douceurs tunisiennes à découvrir</h1>
+    <p>
+      Découvrez notre collection de pâtisseries et de
+      spécialités traditionnelles tunisiennes, pour chaque
+      envie et chaque occasion.
+    </p>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section class="desserts-catalogue">
+  <div class="container">
+
+    <!-- RECHERCHE -->
+    <div class="desserts-search">
+      <input
+        #searchInput
+        type="search"
+        placeholder="Rechercher un dessert..."
+        aria-label="Rechercher un dessert"
+        [value]="searchTerm()"
+        (input)="updateSearch(searchInput.value)"
+      >
+    </div>
+
+    <!-- CATÉGORIES -->
+    <div class="desserts-filters">
+      @for (category of categories(); track category) {
+        <button
+          type="button"
+          [class.active]="selectedCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
+    @if (loading()) {
+      <p class="text-center py-5">
+        Chargement des desserts...
+      </p>
+    } @else if (errorMessage()) {
+      <p class="text-center text-danger py-5">
+        {{ errorMessage() }}
+      </p>
+    } @else {
+
+      <div class="desserts-results">
+        <p>{{ filteredProducts().length }} dessert(s) trouvé(s)</p>
+      </div>
+
+      <div class="row g-4">
+        @for (product of filteredProducts(); track product.id) {
+          <div class="col-12 col-sm-6 col-lg-4">
+            <article class="dessert-card">
+
+              <a
+                [routerLink]="['/produit', product.id]"
+                class="dessert-card-image"
+              >
+                <img
+                  [src]="product.image"
+                  [alt]="product.name"
+                  loading="lazy"
+                >
+              </a>
+
+              <div class="dessert-card-content">
+                <span class="dessert-category">
+                  {{ product.category.name }}
+                </span>
+
+                <h2>
+                  <a [routerLink]="['/produit', product.id]">
+                    {{ product.name }}
+                  </a>
+                </h2>
+
+                <p class="dessert-description">
+                  {{ product.description }}
+                </p>
+
+                <div class="dessert-card-bottom">
+                  <strong>{{ product.price }} TND</strong>
+
+                  <button
+                    type="button"
+                    [disabled]="!product.available"
+                    (click)="addToCart(product)"
+                  >
+                    {{ product.available ? 'Ajouter +' : 'Indisponible' }}
+                  </button>
+                </div>
+              </div>
+
+            </article>
+          </div>
+        } @empty {
+          <div class="col-12 text-center py-5">
+            <h3>Aucun dessert trouvé 🍰</h3>
+            <p>Essayez une autre recherche ou catégorie.</p>
+
+            <button
+              type="button"
+              class="desserts-reset"
+              (click)="resetFilters()"
+            >
+              Réinitialiser les filtres
+            </button>
+          </div>
+        }
+      </div>
+
+    }
+
+  </div>
+</section>

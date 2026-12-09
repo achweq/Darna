@@ -1,0 +1,139 @@
+
+<section class="erp-module">
+
+  <!-- EN-TÊTE -->
+  <div class="erp-head">
+    <div>
+      <p class="erp-eyebrow">ERP · RAPPORTS &amp; ANALYTICS</p>
+      <h2>Tableau de bord analytique</h2>
+      <p class="erp-sub">
+        Vision consolidée des ventes, du stock et de l'activité client.
+      </p>
+    </div>
+
+    <button type="button" class="erp-btn ghost" (click)="load()">
+      Rafraîchir
+    </button>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="erp-error" role="alert">{{ errorMessage() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="erp-empty">Chargement des rapports...</div>
+  } @else if (summary(); as s) {
+
+    <!-- KPI -->
+    <div class="erp-cards">
+      <div class="erp-card">
+        <span>Chiffre d'affaires</span>
+        <strong>{{ s.revenue | number:'1.2-2' }} TND</strong>
+      </div>
+
+      <div class="erp-card">
+        <span>Commandes</span>
+        <strong>{{ s.ordersCount }}</strong>
+      </div>
+
+      <div class="erp-card">
+        <span>Panier moyen</span>
+        <strong>{{ s.averageOrderValue | number:'1.2-2' }} TND</strong>
+      </div>
+
+      <div class="erp-card">
+        <span>Encaissé (factures)</span>
+        <strong>{{ s.paidRevenue | number:'1.2-2' }} TND</strong>
+      </div>
+
+      <div class="erp-card" [class.warn]="s.unpaidAmount > 0">
+        <span>Impayés</span>
+        <strong>{{ s.unpaidAmount | number:'1.2-2' }} TND</strong>
+      </div>
+
+      <div class="erp-card">
+        <span>Valeur du stock</span>
+        <strong>{{ s.stockValue | number:'1.2-2' }} TND</strong>
+      </div>
+
+      <div class="erp-card" [class.warn]="s.lowStockCount > 0">
+        <span>Alertes stock</span>
+        <strong>{{ s.lowStockCount }}</strong>
+      </div>
+
+      <div class="erp-card">
+        <span>Clients</span>
+        <strong>{{ s.customerCount }}</strong>
+      </div>
+    </div>
+
+    <!-- GRAPHIQUES -->
+    <div class="erp-charts">
+      <div class="erp-chart-box">
+        <h3>Ventes mensuelles (12 derniers mois)</h3>
+        <div class="erp-canvas-wrap">
+          <canvas #monthlyCanvas></canvas>
+        </div>
+      </div>
+
+      <div class="erp-chart-box">
+        <h3>Répartition par catégorie</h3>
+
+        @if (byCategory().length === 0) {
+          <div class="erp-empty">Aucune vente enregistrée.</div>
+        } @else {
+          <div class="erp-canvas-wrap">
+            <canvas #categoryCanvas></canvas>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- TOP PRODUITS -->
+    <div class="erp-chart-box full">
+      <h3>Top produits</h3>
+
+      @if (topProducts().length === 0) {
+        <div class="erp-empty">Aucune vente enregistrée.</div>
+      } @else {
+        <div class="erp-table-wrapper">
+          <table class="erp-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Quantité vendue</th>
+                <th>Chiffre d'affaires</th>
+                <th>Part</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (product of topProducts(); track product.productId) {
+                <tr>
+                  <td>
+                    <div class="erp-prod">
+                      @if (product.image) {
+                        <img [src]="product.image" [alt]="product.name" loading="lazy">
+                      }
+                      <span>{{ product.name }}</span>
+                    </div>
+                  </td>
+                  <td>{{ product.quantity }}</td>
+                  <td>{{ product.revenue | number:'1.2-2' }} TND</td>
+                  <td class="erp-bar-cell">
+                    <span class="erp-bar-track">
+                      <span
+                        class="erp-bar-fill"
+                        [style.width.%]="barWidth(product.revenue)"
+                      ></span>
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  }
+
+</section>

@@ -1,0 +1,95 @@
+
+<section class="client-login-page">
+  <div class="client-login-container">
+
+    <div class="login-visual">
+      <span class="visual-logo">DarnaMarket ✦</span>
+
+      <div class="visual-content">
+        <span>VOTRE UNIVERS GOURMAND</span>
+        <h1>Heureux de vous retrouver.</h1>
+        <p>
+          Connectez-vous pour suivre vos commandes
+          et découvrir vos prochaines surprises.
+        </p>
+      </div>
+    </div>
+
+    <div class="login-form-side">
+      <div class="login-form-wrapper">
+
+        <a routerLink="/" class="back-link">
+          ← Retour à l'accueil
+        </a>
+
+        <span class="form-label">ESPACE CLIENT DARNA MARKET</span>
+        <h2>Se connecter</h2>
+
+        <p class="form-subtitle">
+          Retrouvez votre espace personnel.
+        </p>
+
+        @if (errorMessage()) {
+          <div class="error-message" role="alert">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <form (ngSubmit)="login()" #loginForm="ngForm">
+
+          <div class="form-group">
+            <label for="email">Adresse email</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="exemple@email.com"
+              autocomplete="email"
+              required
+              email
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mot de passe</label>
+
+            <div class="password-field">
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="password"
+                placeholder="Votre mot de passe"
+                autocomplete="current-password"
+                required
+              >
+
+              <button
+                type="button"
+                (click)="togglePassword()"
+              >
+                {{ showPassword() ? 'Masquer' : 'Afficher' }}
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="login-button"
+            [disabled]="loading() || loginForm.invalid"
+          >
+            {{ loading() ? 'Connexion...' : 'Se connecter →' }}
+          </button>
+        </form>
+
+        <p class="register-link">
+          Vous n'avez pas encore de compte ?
+          <a routerLink="/client/register">Créer un compte</a>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</section>

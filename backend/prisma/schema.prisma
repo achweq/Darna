@@ -1,0 +1,240 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  DELIVERED
+  CANCELLED
+}
+
+enum RewardType {
+  FREE_DELIVERY
+  DISCOUNT_5
+  DISCOUNT_10
+  DISCOUNT_15
+  FREE_PRODUCT
+  SURPRISE_GIFT
+}
+
+// =====================================
+// ERP — Enums
+// =====================================
+
+enum StockItemType {
+  RAW_MATERIAL
+  FINISHED
+}
+
+enum StockMovementType {
+  IN
+  OUT
+  ADJUST
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PAID
+  OVERDUE
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  TRANSFER
+  CHEQUE
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(CUSTOMER)
+  phone     String?
+  notes     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  orders   Order[]
+  rewards  Reward[]
+  invoices Invoice[]
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  products Product[]
+}
+
+model Product {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String
+  price       Float
+  image       String?
+  available   Boolean @default(true)
+  categoryId  Int
+
+  category   Category    @relation(fields: [categoryId], references: [id])
+  orderItems OrderItem[]
+  stockItem  StockItem?
+}
+
+model Order {
+  id Int @id @default(autoincrement())
+
+  userId        Int?
+  firstName     String
+  lastName      String
+  email         String
+  phone         String
+  address       String
+  city          String
+  governorate   String
+  postalCode    String?
+  paymentMethod String  @default("cash")
+
+  total     Float
+  status    OrderStatus @default(PENDING)
+  createdAt DateTime    @default(now())
+
+  user  User?       @relation(fields: [userId], references: [id])
+  items OrderItem[]
+
+  reward  Reward?
+  invoice Invoice?
+}
+
+model OrderItem {
+  id        Int   @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  quantity  Int
+  price     Float
+
+  order   Order   @relation(fields: [orderId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model Reward {
+  id Int @id @default(autoincrement())
+
+  userId  Int
+  orderId Int @unique
+
+  type RewardType
+  code String?    @unique
+
+  used Boolean @default(false)
+
+  createdAt DateTime  @default(now())
+  expiresAt DateTime?
+
+  user  User  @relation(fields: [userId], references: [id])
+  order Order @relation(fields: [orderId], references: [id])
+}
+
+// =====================================
+// ERP — Stock & inventaire
+// =====================================
+
+model StockItem {
+  id          Int           @id @default(autoincrement())
+  name        String
+  sku         String?       @unique
+  type        StockItemType @default(RAW_MATERIAL)
+  unit        String        @default("unité")
+  quantity    Float         @default(0)
+  minQuantity Float         @default(0)
+  unitCost    Float         @default(0)
+
+  productId Int? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  product   Product?        @relation(fields: [productId], references: [id])
+  movements StockMovement[]
+}
+
+model StockMovement {
+  id          Int               @id @default(autoincrement())
+  stockItemId Int
+  type        StockMovementType
+  quantity    Float
+  reason      String?
+  createdAt   DateTime          @default(now())
+
+  stockItem StockItem @relation(fields: [stockItemId], references: [id], onDelete: Cascade)
+}
+
+// =====================================
+// ERP — Facturation & paiements
+// =====================================
+
+model Invoice {
+  id Int @id @default(autoincrement())
+
+  number String @unique
+
+  userId  Int?
+  orderId Int? @unique
+
+  customerName  String
+  customerEmail String?
+  customerPhone String?
+
+  subtotal  Float @default(0)
+  taxRate   Float @default(0)
+  taxAmount Float @default(0)
+  total     Float @default(0)
+
+  status   InvoiceStatus @default(DRAFT)
+  issuedAt DateTime      @default(now())
+  dueAt    DateTime?
+  notes    String?
+
+  user     User?         @relation(fields: [userId], references: [id])
+  order    Order?        @relation(fields: [orderId], references: [id])
+  items    InvoiceItem[]
+  payments Payment[]
+}
+
+model InvoiceItem {
+  id          Int    @id @default(autoincrement())
+  invoiceId   Int
+  description String
+  quantity    Float  @default(1)
+  unitPrice   Float  @default(0)
+  total       Float  @default(0)
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id        Int           @id @default(autoincrement())
+  invoiceId Int
+  amount    Float
+  method    PaymentMethod @default(CASH)
+  reference String?
+  note      String?
+  paidAt    DateTime      @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}

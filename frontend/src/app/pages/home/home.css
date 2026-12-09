@@ -1,0 +1,1294 @@
+
+:host {
+  display: block;
+}
+
+.sweet-navbar {
+  background: #FBF5EC;
+  padding: 22px 0;
+}
+
+.logo {
+  color: #4A2C20;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #C0673F;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #4A2C20;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: #C0673F;
+}
+
+.hero {
+  background: #F6E9DC;
+  padding: 85px 0;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.subtitle {
+  color: #B05A34;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: 53px;
+  color: #4A2C20;
+  margin: 22px 0;
+}
+
+.hero p {
+  max-width: 470px;
+  color: #6E5850;
+  line-height: 1.8;
+}
+
+.sweet-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 30px;
+  border-radius: 30px;
+  background: #4A2C20;
+  color: white;
+  text-decoration: none;
+}
+
+.sweet-btn:hover {
+  background: #A04D2E;
+}
+
+.hero-image {
+  flex: 1;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 180px 180px 20px 20px;
+}
+
+.products-section {
+  padding-top: 90px;
+  padding-bottom: 100px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading span {
+  color: #C0673F;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: #7C655C;
+}
+
+.product-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0 8px 30px rgba(74, 44, 32, 0.07);
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 24px;
+}
+
+.product-info h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.product-info p {
+  color: #7C655C;
+  font-size: 14px;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-bottom strong {
+  color: #4A2C20;
+  font-size: 20px;
+}
+
+.product-bottom button {
+  background: #F3E1DA;
+  color: #4A2C20;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 17px;
+  cursor: pointer;
+}
+
+.product-bottom button:hover {
+  background: #E4B8B0;
+}
+
+.about-section {
+  background: #F6E9DC;
+  padding: 70px 20px;
+}
+
+.about-section h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+}
+
+.about-section p {
+  color: #6E5850;
+  max-width: 550px;
+  margin: 20px auto;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #4A2C20;
+  color: white;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .sweet-navbar .container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .hero {
+    padding: 45px 0;
+  }
+
+  .hero-content {
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero-image {
+    width: 100%;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+}
+
+.cart-notification {
+  position: fixed;
+  top: 90px;
+  right: 25px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  color: #4A2C20;
+  padding: 18px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(74, 44, 32, 0.18);
+  border-left: 5px solid #C0673F;
+  animation: slideIn 0.3s ease;
+}
+
+.notification-icon {
+  background: #F3E1DA;
+  color: #4A2C20;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.cart-notification strong {
+  display: block;
+  font-size: 15px;
+}
+
+.cart-notification p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #7C655C;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-notification {
+    left: 15px;
+    right: 15px;
+    top: 75px;
+  }
+}
+
+.notification-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #C0673F;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.notification-link:hover {
+  color: #4A2C20;
+  text-decoration: underline;
+}
+
+/* =========================================
+   DARNA MARKET — DESIGN PREMIUM
+   Améliorations de la page d'accueil
+========================================= */
+
+/* Défilement fluide */
+html {
+  scroll-behavior: smooth;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(
+    135deg,
+    #FBF5EC 0%,
+    #F6E9DC 55%,
+    #EAD0CB 100%
+  );
+  padding: 100px 0;
+}
+
+.hero-text {
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 4.5vw, 65px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  font-weight: 500;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.sweet-btn {
+  padding: 16px 34px;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(74, 44, 32, 0.15);
+  transition: all 0.3s ease;
+}
+
+.sweet-btn:hover {
+  background: #6B4A3A;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.hero-image img {
+  height: 440px;
+  border-radius: 220px 220px 24px 24px;
+  box-shadow: 0 25px 55px rgba(74, 44, 32, 0.13);
+}
+
+/* COLLECTION */
+.products-section {
+  padding-top: 110px;
+  padding-bottom: 115px;
+  scroll-margin-top: 30px;
+}
+
+.section-heading {
+  margin-bottom: 55px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  color: #4A2C20;
+  letter-spacing: -0.5px;
+}
+
+/* CARTES PRODUITS */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #EDE3D9;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(74, 44, 32, 0.06);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(74, 44, 32, 0.12);
+}
+
+.product-card img {
+  height: 270px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.025);
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 26px;
+}
+
+.product-info small {
+  color: #C0673F;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.product-info h3 {
+  color: #4A2C20;
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.product-info p {
+  line-height: 1.7;
+  flex: 1;
+}
+
+.product-bottom {
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.product-bottom strong {
+  white-space: nowrap;
+  font-size: 21px;
+}
+
+.product-bottom button {
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.product-bottom button:hover:not(:disabled) {
+  background: #C0673F;
+  color: white;
+}
+
+.product-bottom button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* À PROPOS */
+.about-section {
+  background: linear-gradient(
+    135deg,
+    #F6E9DC,
+    #FDF6EE
+  );
+  padding: 90px 20px;
+  scroll-margin-top: 30px;
+}
+
+.about-section h2 {
+  color: #4A2C20;
+  font-size: 42px;
+}
+
+.about-section p {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero {
+    padding: 55px 0;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-image img {
+    height: 320px;
+  }
+
+  .products-section {
+    padding-top: 65px;
+    padding-bottom: 75px;
+  }
+
+  .product-card img {
+    height: 230px;
+  }
+
+  .about-section {
+    padding: 65px 20px;
+  }
+
+  .about-section h2 {
+    font-size: 32px;
+  }
+}
+
+.product-image-link {
+  display: block;
+  cursor: pointer;
+}
+
+.product-image-link img {
+  transition: transform 0.3s ease;
+}
+
+.product-image-link:hover img {
+  transform: scale(1.03);
+}
+
+.product-name-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.product-name-link:hover {
+  color: #C0673F;
+}
+
+/* RECHERCHE */
+
+.sweet-search-container {
+  max-width: 560px;
+  margin: 35px auto 25px;
+}
+
+.sweet-search-input {
+  width: 100%;
+  padding: 16px 22px;
+  border: 1px solid #EADFD3;
+  border-radius: 40px;
+  background: #FDF9F4;
+  color: #4A2C20;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.sweet-search-input:focus {
+  border-color: #C0673F;
+  box-shadow: 0 0 0 4px rgba(192, 103, 63, 0.12);
+}
+
+.sweet-search-input::placeholder {
+  color: #9C8A82;
+}
+
+/* CATÉGORIES */
+
+.sweet-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.sweet-category-btn {
+  border: 1px solid #EADFD3;
+  background: #FDF9F4;
+  color: #6B4A3A;
+  padding: 11px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.sweet-category-btn:hover {
+  background: #F3E1DA;
+  border-color: #C0673F;
+}
+
+.sweet-category-btn.active {
+  background: #C0673F;
+  color: white;
+  border-color: #C0673F;
+}
+
+/* RÉSULTATS */
+
+.sweet-results-count {
+  color: #8A736A;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 768px) {
+  .sweet-category-filters {
+    gap: 8px;
+  }
+
+  .sweet-category-btn {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+}
+
+/* =====================================
+   DARNA MARKET — HERO LUXURY
+===================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    #FBF5EC 0%,
+    #F8EEE2 48%,
+    #F3E1DA 100%
+  );
+  padding: 110px 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  gap: 75px;
+}
+
+.hero-text {
+  flex: 1.1;
+}
+
+.hero .subtitle {
+  display: inline-block;
+  color: #C0673F;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -2px;
+  color: #4A2C20;
+  margin: 28px 0;
+}
+
+.hero p {
+  max-width: 480px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #8A736A;
+}
+
+.hero .sweet-btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 17px 38px;
+  border-radius: 40px;
+  background: #5A3C31;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(74, 44, 32, 0.16);
+  transition: all 0.3s ease;
+}
+
+.hero .sweet-btn:hover {
+  background: #C0673F;
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+.hero-image {
+  flex: 0.9;
+  position: relative;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 260px 260px 28px 28px;
+  box-shadow: 0 30px 65px rgba(74, 44, 32, 0.17);
+  transition: transform 0.5s ease;
+}
+
+.hero-image img:hover {
+  transform: scale(1.025);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 65px 0;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    gap: 45px;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-image {
+    width: 100%;
+  }
+
+  .hero-image img {
+    height: 340px;
+    border-radius: 180px 180px 24px 24px;
+  }
+}
+
+/* =====================================
+   FIX — CARTES CATÉGORIES DARNA MARKET
+===================================== */
+
+.categories-showcase {
+  padding: 70px 15px;
+}
+
+.category-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.category-showcase-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 12px 22px;
+  border: 1px solid #E7DCD6;
+  border-radius: 22px;
+  background: #FDF9F4;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.category-showcase-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(74, 44, 32, 0.12);
+}
+
+.category-showcase-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.category-showcase-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-showcase-card h3 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: #4A2C20;
+  margin: 15px 0 8px;
+}
+
+.category-showcase-card span {
+  font-size: 13px;
+  color: #C0673F;
+  font-weight: 600;
+}
+
+/* TABLETTE */
+@media (max-width: 992px) {
+  .category-showcase-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+  .category-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .category-showcase-card h3 {
+    font-size: 16px;
+  }
+}
+
+/* =====================================
+   DARNA MARKET — BEST-SELLERS
+===================================== */
+
+.bestsellers-section {
+  padding: 95px 0;
+  background: linear-gradient(
+    135deg,
+    #FBF5EC,
+    #FDF8F2
+  );
+}
+
+.bestseller-card {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #EFE3D8;
+  box-shadow: 0 12px 35px rgba(74, 44, 32, 0.07);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.bestseller-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 45px rgba(74, 44, 32, 0.13);
+}
+
+.bestseller-image {
+  position: relative;
+  display: block;
+  height: 240px;
+  overflow: hidden;
+}
+
+.bestseller-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.bestseller-card:hover .bestseller-image img {
+  transform: scale(1.06);
+}
+
+.bestseller-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #FDF9F4;
+  color: #C0673F;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bestseller-info {
+  padding: 22px;
+}
+
+.bestseller-info small {
+  color: #C0673F;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.bestseller-info h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  margin: 12px 0 20px;
+}
+
+.bestseller-info h3 a {
+  color: #4A2C20;
+  text-decoration: none;
+}
+
+.bestseller-info h3 a:hover {
+  color: #C0673F;
+}
+
+.bestseller-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.bestseller-bottom strong {
+  color: #4A2C20;
+  font-size: 19px;
+  white-space: nowrap;
+}
+
+.bestseller-bottom button {
+  border: none;
+  border-radius: 25px;
+  padding: 10px 14px;
+  background: #F3E1DA;
+  color: #4A2C20;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bestseller-bottom button:hover {
+  background: #C0673F;
+  color: #ffffff;
+}
+
+.bestseller-footer {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.bestseller-view-all {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 30px;
+  background: #4A2C20;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.bestseller-view-all:hover {
+  background: #C0673F;
+  color: white;
+}
+
+@media (max-width: 576px) {
+  .bestsellers-section {
+    padding: 65px 0;
+  }
+}
+
+/* =====================================
+   POURQUOI CHOISIR DARNA MARKET
+===================================== */
+
+.why-darnamarket {
+  padding: 100px 0;
+  background: #FBF5EC;
+}
+
+.why-card {
+  height: 100%;
+  padding: 38px 25px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #EFE3D8;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(74, 44, 32, 0.05);
+  transition: all 0.3s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(74, 44, 32, 0.12);
+  border-color: #E4C6C0;
+}
+
+.why-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 25px;
+  background: #F6E9DC;
+  border-radius: 22px;
+  font-size: 34px;
+}
+
+.why-card h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  color: #4A2C20;
+  margin-bottom: 15px;
+}
+
+.why-card p {
+  color: #7C655C;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .why-darnamarket {
+    padding: 65px 0;
+  }
+}
+
+/* =====================================
+   DARNA MARKET — À PROPOS PREMIUM
+===================================== */
+
+.about-section {
+  padding: 110px 0;
+  background: linear-gradient(135deg, #FBF5EC, #F6E9DC);
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image img {
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  border-radius: 220px 220px 24px 24px;
+  box-shadow: 0 25px 55px rgba(74, 44, 32, 0.15);
+}
+
+.about-label {
+  color: #B05A34;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.about-text h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 3.5vw, 48px);
+  line-height: 1.2;
+  color: #4A2C20;
+  margin: 22px 0;
+}
+
+.about-text p {
+  color: #6E5850;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.about-text .sweet-btn {
+  margin-top: 22px;
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 65px 0;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-image img {
+    height: 340px;
+    border-radius: 180px 180px 24px 24px;
+  }
+
+  .about-text {
+    text-align: center;
+  }
+}
+
+/* =====================================
+   DARNA MARKET — RESPONSIVE FINAL
+===================================== */
+
+/* TABLETTE */
+@media (max-width: 992px) {
+
+  .hero {
+    padding: 70px 0;
+  }
+
+  .hero-content {
+    gap: 35px;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  .hero-image img {
+    height: 370px;
+  }
+
+  .category-showcase-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .products-section,
+  .bestsellers-section,
+  .why-darnamarket {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .about-content {
+    gap: 40px;
+  }
+}
+
+/* TÉLÉPHONE */
+@media (max-width: 576px) {
+
+  .hero {
+    padding: 45px 0 55px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero-image {
+    width: 100%;
+  }
+
+  .hero-image img {
+    height: 300px;
+    border-radius: 160px 160px 20px 20px;
+  }
+
+  /* CATÉGORIES */
+
+  .categories-showcase {
+    padding: 55px 12px 30px;
+  }
+
+  .category-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .category-showcase-card {
+    padding: 9px 9px 17px;
+  }
+
+  .category-showcase-card h3 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  /* TITRES */
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+    line-height: 1.25;
+  }
+
+  /* PRODUITS */
+
+  .products-section {
+    padding-top: 55px;
+    padding-bottom: 65px;
+  }
+
+  .product-card img {
+    height: 240px;
+  }
+
+  .product-info {
+    padding: 20px;
+  }
+
+  .product-info h3 {
+    font-size: 21px;
+  }
+
+  /* BEST-SELLERS */
+
+  .bestsellers-section {
+    padding: 60px 0;
+  }
+
+  .bestseller-image {
+    height: 240px;
+  }
+
+  /* RECHERCHE */
+
+  .sweet-search-container {
+    margin: 25px auto 20px;
+  }
+
+  .sweet-search-input {
+    padding: 14px 18px;
+  }
+
+  /* À PROPOS */
+
+  .about-section {
+    padding: 60px 0;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-image img {
+    height: 300px;
+  }
+
+  .about-text h2 {
+    font-size: 32px;
+  }
+
+  /* BOUTONS */
+
+  .sweet-btn,
+  .bestseller-view-all {
+    max-width: 100%;
+    text-align: center;
+  }
+}
+
+.category-showcase-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.category-showcase-card:hover {
+  text-decoration: none;
+  color: inherit;
+}

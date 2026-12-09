@@ -1,0 +1,141 @@
+
+.confirmation-page {
+  min-height: 85vh;
+  padding: 70px 20px;
+  background: linear-gradient(
+    135deg,
+    #FBF5EC 0%,
+    #F6E9DC 55%,
+    #FDF6EE 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmation-card {
+  width: 100%;
+  max-width: 620px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 48px 42px;
+  text-align: center;
+  box-shadow: 0 15px 45px rgba(74, 44, 32, 0.1);
+  border: 1px solid #EDE3D9;
+}
+
+.success-icon {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: #F3E1DA;
+  color: #C0673F;
+  font-size: 46px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eyebrow {
+  color: #C0673F;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  color: #4A2C20;
+  font-size: 32px;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+.description {
+  color: #8A736A;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.order-details {
+  background: #FBF5EC;
+  border: 1px solid #EADFD3;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #EADFD3;
+  color: #7C655C;
+  font-size: 14px;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row strong {
+  color: #4A2C20;
+}
+
+.status {
+  color: #C0673F;
+  background: #F4E3DC;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.thank-you {
+  color: #C0673F;
+  font-size: 16px;
+  font-style: italic;
+  margin-bottom: 28px;
+}
+
+.home-btn {
+  display: inline-block;
+  background: #4A2C20;
+  color: white;
+  padding: 15px 35px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.home-btn:hover {
+  background: #C0673F;
+  color: white;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .confirmation-page {
+    padding: 35px 15px;
+  }
+
+  .confirmation-card {
+    padding: 32px 20px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .detail-row {
+    font-size: 12px;
+  }
+}

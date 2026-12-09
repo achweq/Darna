@@ -1,0 +1,76 @@
+
+<section class="dashboard-page">
+
+  <div class="dashboard-container">
+
+    @if (loading()) {
+      <div class="loading-state">
+        Chargement de votre espace personnel...
+      </div>
+    } @else if (user(); as client) {
+
+      <div class="dashboard-header">
+        <div>
+          <span class="eyebrow">MON ESPACE DARNA MARKET</span>
+          <h1>Bonjour, {{ client.name }} ! ♡</h1>
+          <p>
+            Bienvenue dans votre espace gourmand.
+          </p>
+        </div>
+
+        <button class="logout-button" (click)="logout()">
+          Déconnexion
+        </button>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <div class="dashboard-card profile-card">
+          <span class="card-icon">👤</span>
+          <h3>Mon profil</h3>
+          <p><strong>Nom :</strong> {{ client.name }}</p>
+          <p><strong>Email :</strong> {{ client.email }}</p>
+          <span class="card-status">Compte client actif</span>
+        </div>
+
+        <div class="dashboard-card">
+          <span class="card-icon">📦</span>
+          <h3>Mes commandes</h3>
+          <p>
+            Retrouvez vos achats et suivez leur statut.
+          </p>
+          <span class="coming-soon">Historique à connecter</span>
+        </div>
+
+        <div class="dashboard-card reward-card">
+          <span class="card-icon">🎁</span>
+          <h3>Darna Rewards</h3>
+          <p>
+            Une commande éligible peut vous offrir
+            une chance de tourner la roue des cadeaux.
+          </p>
+          <span class="coming-soon">Bientôt disponible</span>
+        </div>
+
+      </div>
+
+      <div class="dashboard-bottom">
+        <div>
+          <h2>Une petite douceur ?</h2>
+          <p>Découvrez notre collection de pâtisseries tunisiennes.</p>
+        </div>
+
+        <a routerLink="/desserts" class="shop-button">
+          Découvrir nos douceurs →
+        </a>
+      </div>
+
+    } @else {
+      <p class="error-message">
+        {{ errorMessage() || 'Impossible de charger votre profil.' }}
+      </p>
+    }
+
+  </div>
+
+</section>

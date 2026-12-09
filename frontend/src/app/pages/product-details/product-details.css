@@ -1,0 +1,136 @@
+
+.product-details-section {
+  min-height: 75vh;
+  padding-top: 70px !important;
+  padding-bottom: 90px !important;
+}
+
+.product-image-box {
+  background: #FDF6EE;
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: 0 12px 35px rgba(95, 54, 47, 0.08);
+}
+
+.product-image {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+.product-info {
+  padding: 15px 10px;
+}
+
+.product-category {
+  display: inline-block;
+  color: #C0673F;
+  background: #F6E9DC;
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.product-info h1 {
+  color: #4A2C20;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.product-description {
+  color: #8A736A;
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.product-price {
+  color: #C0673F;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.quantity-box {
+  margin-bottom: 28px;
+}
+
+.quantity-box label {
+  display: block;
+  color: #4A2C20;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  border: 1px solid #EADFD3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.quantity-controls button {
+  width: 46px;
+  height: 46px;
+  border: none;
+  background: #FBF0EC;
+  color: #4A2C20;
+  font-size: 22px;
+}
+
+.quantity-controls span {
+  min-width: 52px;
+  text-align: center;
+  font-weight: 600;
+  color: #4A2C20;
+}
+
+.add-cart-btn {
+  width: 100%;
+  max-width: 360px;
+  padding: 16px 25px;
+  border: none;
+  border-radius: 14px;
+  background: #C0673F;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  transition: 0.3s ease;
+}
+
+.add-cart-btn:not(:disabled):hover {
+  background: #B0522E;
+  transform: translateY(-2px);
+}
+
+.add-cart-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.delivery-note {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #8A736A;
+}
+
+@media (max-width: 768px) {
+  .product-image {
+    height: 320px;
+  }
+
+  .product-info {
+    padding: 0;
+  }
+
+  .add-cart-btn {
+    max-width: 100%;
+  }
+}

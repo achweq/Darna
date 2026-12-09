@@ -1,0 +1,447 @@
+
+<section class="erp-module">
+
+  <!-- EN-TÊTE -->
+  <div class="erp-head">
+    <div>
+      <p class="erp-eyebrow">ERP · FACTURATION &amp; PAIEMENTS</p>
+      <h2>Factures</h2>
+      <p class="erp-sub">
+        Émettez vos factures, suivez les règlements et l'état des impayés.
+      </p>
+    </div>
+
+    <button type="button" class="erp-btn primary" (click)="openCreate()">
+      + Nouvelle facture
+    </button>
+  </div>
+
+  <!-- KPI -->
+  <div class="erp-cards">
+    <div class="erp-card">
+      <span>Factures</span>
+      <strong>{{ invoices().length }}</strong>
+    </div>
+
+    <div class="erp-card">
+      <span>Total facturé</span>
+      <strong>{{ totalInvoiced() | number:'1.2-2' }} TND</strong>
+    </div>
+
+    <div class="erp-card" [class.warn]="unpaidTotal() > 0">
+      <span>Restant à encaisser</span>
+      <strong>{{ unpaidTotal() | number:'1.2-2' }} TND</strong>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="erp-error" role="alert">{{ errorMessage() }}</div>
+  }
+
+  <!-- BARRE D'OUTILS -->
+  <div class="erp-toolbar">
+    <input
+      type="search"
+      class="erp-input grow"
+      placeholder="Rechercher par numéro ou client..."
+      [value]="search()"
+      (input)="onSearch($any($event.target).value)"
+    >
+
+    <select
+      class="erp-select"
+      [value]="statusFilter()"
+      (change)="onStatusChange($any($event.target).value)"
+    >
+      <option value="ALL">Tous les statuts</option>
+      <option value="DRAFT">Brouillon</option>
+      <option value="SENT">Envoyée</option>
+      <option value="PAID">Payée</option>
+      <option value="OVERDUE">En retard</option>
+      <option value="CANCELLED">Annulée</option>
+    </select>
+  </div>
+
+  <!-- TABLEAU -->
+  @if (loading()) {
+    <div class="erp-empty">Chargement des factures...</div>
+  } @else if (invoices().length === 0) {
+    <div class="erp-empty">Aucune facture ne correspond à votre recherche.</div>
+  } @else {
+    <div class="erp-table-wrapper">
+      <table class="erp-table">
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Client</th>
+            <th>Émise le</th>
+            <th>Total</th>
+            <th>Payé</th>
+            <th>Solde</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (invoice of invoices(); track invoice.id) {
+            <tr [class.is-overdue]="invoice.status === 'OVERDUE'">
+              <td><strong>{{ invoice.number }}</strong></td>
+
+              <td>
+                <div class="erp-name">{{ invoice.customerName }}</div>
+                @if (invoice.customerEmail) {
+                  <div class="erp-muted">{{ invoice.customerEmail }}</div>
+                }
+              </td>
+
+              <td>{{ invoice.issuedAt | date:'dd/MM/yyyy' }}</td>
+
+              <td>{{ invoice.total | number:'1.2-2' }} TND</td>
+
+              <td>{{ invoice.paid | number:'1.2-2' }} TND</td>
+
+              <td [class.erp-unpaid]="isUnpaid(invoice)">
+                {{ invoice.balance | number:'1.2-2' }} TND
+              </td>
+
+              <td>
+                <span [class]="'erp-badge ' + statusClass(invoice.status)">
+                  {{ statusLabel(invoice.status) }}
+                </span>
+              </td>
+
+              <td>
+                <div class="erp-actions">
+                  <button
+                    type="button"
+                    class="erp-btn small"
+                    (click)="openDetail(invoice)"
+                  >
+                    Détail
+                  </button>
+
+                  <button
+                    type="button"
+                    class="erp-btn small danger"
+                    (click)="deleteInvoice(invoice)"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</section>
+
+<!-- MODAL CRÉATION -->
+@if (showForm()) {
+  <div class="erp-modal-overlay" (click)="closeForm()">
+    <div
+      class="erp-modal wide"
+      role="dialog"
+      aria-modal="true"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="erp-modal-header">
+        <h3>Nouvelle facture</h3>
+        <button
+          type="button"
+          class="erp-modal-close"
+          aria-label="Fermer"
+          (click)="closeForm()"
+        >✕</button>
+      </div>
+
+      <div class="erp-modal-body">
+
+        <div class="erp-grid-2">
+          <div class="erp-field">
+            <label for="inv-name">Nom du client *</label>
+            <input id="inv-name" type="text" [(ngModel)]="form.customerName" name="customerName">
+          </div>
+
+          <div class="erp-field">
+            <label for="inv-email">Email</label>
+            <input id="inv-email" type="email" [(ngModel)]="form.customerEmail" name="customerEmail">
+          </div>
+        </div>
+
+        <div class="erp-grid-3">
+          <div class="erp-field">
+            <label for="inv-phone">Téléphone</label>
+            <input id="inv-phone" type="text" [(ngModel)]="form.customerPhone" name="customerPhone">
+          </div>
+
+          <div class="erp-field">
+            <label for="inv-tax">TVA (%)</label>
+            <input id="inv-tax" type="number" min="0" step="0.1" [(ngModel)]="form.taxRate" name="taxRate">
+          </div>
+
+          <div class="erp-field">
+            <label for="inv-due">Échéance</label>
+            <input id="inv-due" type="date" [(ngModel)]="form.dueAt" name="dueAt">
+          </div>
+        </div>
+
+        <div class="erp-field">
+          <label for="inv-status">Statut initial</label>
+          <select id="inv-status" [(ngModel)]="form.status" name="status">
+            <option value="DRAFT">Brouillon</option>
+            <option value="SENT">Envoyée</option>
+            <option value="PAID">Payée</option>
+            <option value="OVERDUE">En retard</option>
+          </select>
+        </div>
+
+        <!-- LIGNES -->
+        <h4 class="erp-section-title">Lignes de facturation</h4>
+
+        <div class="erp-lines">
+          @for (line of lines; track $index) {
+            <div class="erp-line">
+              <input
+                type="text"
+                class="erp-input grow"
+                placeholder="Description"
+                [(ngModel)]="line.description"
+                [name]="'desc' + $index"
+              >
+              <input
+                type="number"
+                class="erp-input qty"
+                min="0"
+                step="1"
+                placeholder="Qté"
+                [(ngModel)]="line.quantity"
+                [name]="'qty' + $index"
+              >
+              <input
+                type="number"
+                class="erp-input price"
+                min="0"
+                step="0.01"
+                placeholder="Prix unitaire"
+                [(ngModel)]="line.unitPrice"
+                [name]="'price' + $index"
+              >
+              <span class="erp-line-total">{{ lineTotal(line) | number:'1.2-2' }} TND</span>
+
+              <button
+                type="button"
+                class="erp-btn small danger"
+                [disabled]="lines.length <= 1"
+                (click)="removeLine($index)"
+              >✕</button>
+            </div>
+          }
+        </div>
+
+        <button type="button" class="erp-btn ghost" (click)="addLine()">
+          + Ajouter une ligne
+        </button>
+
+        <div class="erp-field">
+          <label for="inv-notes">Notes</label>
+          <textarea id="inv-notes" rows="2" [(ngModel)]="form.notes" name="notes"></textarea>
+        </div>
+
+        <!-- TOTAUX -->
+        <div class="erp-totals">
+          <div><span>Sous-total</span><strong>{{ formSubtotal() | number:'1.2-2' }} TND</strong></div>
+          <div><span>TVA ({{ form.taxRate }}%)</span><strong>{{ formTax() | number:'1.2-2' }} TND</strong></div>
+          <div class="grand"><span>Total</span><strong>{{ formTotal() | number:'1.2-2' }} TND</strong></div>
+        </div>
+      </div>
+
+      <div class="erp-modal-footer">
+        <button type="button" class="erp-btn ghost" (click)="closeForm()">Annuler</button>
+        <button
+          type="button"
+          class="erp-btn primary"
+          [disabled]="saving() || !form.customerName.trim()"
+          (click)="saveInvoice()"
+        >
+          {{ saving() ? 'Enregistrement...' : 'Créer la facture' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL DÉTAIL -->
+@if (detail(); as invoice) {
+  <div class="erp-modal-overlay" (click)="closeDetail()">
+    <div
+      class="erp-modal wide"
+      role="dialog"
+      aria-modal="true"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="erp-modal-header">
+        <div>
+          <p class="erp-eyebrow">FACTURE</p>
+          <h3>{{ invoice.number }}</h3>
+        </div>
+        <button
+          type="button"
+          class="erp-modal-close"
+          aria-label="Fermer"
+          (click)="closeDetail()"
+        >✕</button>
+      </div>
+
+      <div class="erp-modal-body">
+
+        <div class="erp-invoice-meta">
+          <div>
+            <span class="erp-muted">Client</span>
+            <strong>{{ invoice.customerName }}</strong>
+          </div>
+          <div>
+            <span class="erp-muted">Émise le</span>
+            <strong>{{ invoice.issuedAt | date:'dd/MM/yyyy' }}</strong>
+          </div>
+          <div>
+            <span class="erp-muted">Statut</span>
+            <span [class]="'erp-badge ' + statusClass(invoice.status)">
+              {{ statusLabel(invoice.status) }}
+            </span>
+          </div>
+        </div>
+
+        @if (detailLoading()) {
+          <p class="erp-muted">Chargement du détail...</p>
+        } @else {
+
+          <!-- LIGNES -->
+          <h4 class="erp-section-title">Lignes</h4>
+          <div class="erp-table-wrapper">
+            <table class="erp-table" style="min-width:0;">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Qté</th>
+                  <th>Prix unitaire</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of invoice.items; track item.id) {
+                  <tr>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.unitPrice | number:'1.2-2' }} TND</td>
+                    <td>{{ item.total | number:'1.2-2' }} TND</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="erp-totals">
+            <div><span>Sous-total</span><strong>{{ invoice.subtotal | number:'1.2-2' }} TND</strong></div>
+            <div><span>TVA ({{ invoice.taxRate }}%)</span><strong>{{ invoice.taxAmount | number:'1.2-2' }} TND</strong></div>
+            <div class="grand"><span>Total</span><strong>{{ invoice.total | number:'1.2-2' }} TND</strong></div>
+            <div><span>Payé</span><strong>{{ invoice.paid | number:'1.2-2' }} TND</strong></div>
+            <div [class.erp-unpaid]="isUnpaid(invoice)">
+              <span>Solde dû</span><strong>{{ invoice.balance | number:'1.2-2' }} TND</strong>
+            </div>
+          </div>
+
+          <!-- CHANGEMENT DE STATUT -->
+          <div class="erp-field">
+            <label for="inv-new-status">Changer le statut</label>
+            <select
+              id="inv-new-status"
+              [value]="invoice.status"
+              (change)="changeStatus(invoice, $any($event.target).value)"
+            >
+              <option value="DRAFT">Brouillon</option>
+              <option value="SENT">Envoyée</option>
+              <option value="PAID">Payée</option>
+              <option value="OVERDUE">En retard</option>
+              <option value="CANCELLED">Annulée</option>
+            </select>
+          </div>
+
+          <!-- PAIEMENTS -->
+          <h4 class="erp-section-title">Encaisser un paiement</h4>
+
+          <div class="erp-grid-3">
+            <div class="erp-field">
+              <label for="pay-amount">Montant (TND)</label>
+              <input id="pay-amount" type="number" min="0" step="0.01" [(ngModel)]="paymentForm.amount" name="payAmount">
+            </div>
+
+            <div class="erp-field">
+              <label for="pay-method">Moyen</label>
+              <select id="pay-method" [(ngModel)]="paymentForm.method" name="payMethod">
+                <option value="CASH">Espèces</option>
+                <option value="CARD">Carte</option>
+                <option value="TRANSFER">Virement</option>
+                <option value="CHEQUE">Chèque</option>
+              </select>
+            </div>
+
+            <div class="erp-field">
+              <label for="pay-ref">Référence</label>
+              <input id="pay-ref" type="text" [(ngModel)]="paymentForm.reference" name="payRef">
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="erp-btn primary"
+            [disabled]="saving()"
+            (click)="submitPayment()"
+          >
+            {{ saving() ? 'Enregistrement...' : 'Enregistrer le paiement' }}
+          </button>
+
+          <!-- HISTORIQUE PAIEMENTS -->
+          <h4 class="erp-section-title">Historique des paiements</h4>
+
+          @if (invoice.payments.length === 0) {
+            <p class="erp-muted">Aucun paiement enregistré.</p>
+          } @else {
+            <div class="erp-table-wrapper">
+              <table class="erp-table" style="min-width:0;">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Montant</th>
+                    <th>Moyen</th>
+                    <th>Référence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (payment of invoice.payments; track payment.id) {
+                    <tr>
+                      <td>{{ payment.paidAt | date:'dd/MM/yyyy HH:mm' }}</td>
+                      <td>{{ payment.amount | number:'1.2-2' }} TND</td>
+                      <td>{{ methodLabel(payment.method) }}</td>
+                      <td>{{ payment.reference || '—' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="erp-modal-footer">
+        <button type="button" class="erp-btn danger" (click)="deleteInvoice(invoice)">
+          Supprimer
+        </button>
+        <button type="button" class="erp-btn ghost" (click)="closeDetail()">Fermer</button>
+      </div>
+    </div>
+  </div>
+}

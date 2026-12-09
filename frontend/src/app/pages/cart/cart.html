@@ -1,0 +1,105 @@
+
+<section class="cart-page container">
+
+  <div class="cart-heading">
+    <span>VOTRE SÉLECTION</span>
+    <h1>Mon panier 🛒</h1>
+    <p>Vos petites douceurs préférées.</p>
+  </div>
+
+  @if (cartService.items().length === 0) {
+
+    <div class="empty-cart">
+      <h2>Votre panier est vide</h2>
+      <p>Découvrez nos délicieux desserts !</p>
+
+      <a routerLink="/" class="cart-btn">
+        Découvrir les desserts
+      </a>
+    </div>
+
+  } @else {
+
+    <div class="cart-layout">
+
+      <div class="cart-items">
+
+        @for (item of cartService.items(); track item.product.id) {
+
+          <div class="cart-item">
+
+            <img
+              [src]="item.product.image || 'https://placehold.co/300x200?text=Dessert'"
+              [alt]="item.product.name"
+            >
+
+            <div class="item-details">
+              <h3>{{ item.product.name }}</h3>
+              <p>{{ item.product.price }} TND / pièce</p>
+
+              <div class="quantity-controls">
+                <button
+                  type="button"
+                  (click)="cartService.decreaseQuantity(item.product.id)"
+                >−</button>
+
+                <span>{{ item.quantity }}</span>
+
+                <button
+                  type="button"
+                  (click)="cartService.increaseQuantity(item.product.id)"
+                >+</button>
+              </div>
+
+              <button
+                type="button"
+                class="remove-btn"
+                (click)="cartService.removeProduct(item.product.id)"
+              >
+                Supprimer
+              </button>
+            </div>
+
+            <strong class="item-total">
+              {{ (item.product.price * item.quantity).toFixed(2) }} TND
+            </strong>
+
+          </div>
+
+        }
+
+      </div>
+
+      <aside class="cart-summary">
+        <h2>Résumé de commande</h2>
+
+        <div class="summary-line">
+          <span>Articles</span>
+          <span>{{ cartService.totalItems() }}</span>
+        </div>
+
+        <div class="summary-line total">
+          <span>Total</span>
+          <strong>{{ cartService.totalPrice().toFixed(2) }} TND</strong>
+        </div>
+
+        
+<a routerLink="/checkout" class="checkout-btn">
+  Passer la commande
+</a>
+
+
+        <p class="checkout-note">
+          Le paiement sera disponible prochainement.
+        </p>
+
+        <a routerLink="/" class="continue-link">
+          ← Continuer mes achats
+        </a>
+      </aside>
+
+    </div>
+
+  }
+
+</section>

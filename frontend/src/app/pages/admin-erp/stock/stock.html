@@ -1,0 +1,361 @@
+
+<section class="erp-module">
+
+  <!-- EN-TÊTE -->
+  <div class="erp-head">
+    <div>
+      <p class="erp-eyebrow">ERP · STOCK &amp; INVENTAIRE</p>
+      <h2>Gestion du stock</h2>
+      <p class="erp-sub">
+        Suivez vos matières premières et vos produits finis, alertes de seuil comprises.
+      </p>
+    </div>
+
+    <button type="button" class="erp-btn primary" (click)="openCreate()">
+      + Nouvel article
+    </button>
+  </div>
+
+  <!-- KPI -->
+  <div class="erp-cards">
+    <div class="erp-card">
+      <span>Articles référencés</span>
+      <strong>{{ items().length }}</strong>
+    </div>
+
+    <div class="erp-card">
+      <span>Valeur du stock</span>
+      <strong>{{ stockValue() | number:'1.2-2' }} TND</strong>
+    </div>
+
+    <div class="erp-card" [class.warn]="lowCount() > 0">
+      <span>Alertes de seuil</span>
+      <strong>{{ lowCount() }}</strong>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="erp-error" role="alert">{{ errorMessage() }}</div>
+  }
+
+  <!-- BARRE D'OUTILS -->
+  <div class="erp-toolbar">
+    <input
+      type="search"
+      class="erp-input grow"
+      placeholder="Rechercher par nom ou SKU..."
+      [value]="search()"
+      (input)="onSearch($any($event.target).value)"
+    >
+
+    <select
+      class="erp-select"
+      [value]="typeFilter()"
+      (change)="onTypeChange($any($event.target).value)"
+    >
+      <option value="ALL">Tous les types</option>
+      <option value="RAW_MATERIAL">Matières premières</option>
+      <option value="FINISHED">Produits finis</option>
+    </select>
+
+    <label class="erp-toggle">
+      <input
+        type="checkbox"
+        [checked]="lowOnly()"
+        (change)="toggleLowOnly()"
+      >
+      Stock faible uniquement
+    </label>
+  </div>
+
+  <!-- TABLEAU -->
+  @if (loading()) {
+    <div class="erp-empty">Chargement du stock...</div>
+  } @else if (items().length === 0) {
+    <div class="erp-empty">Aucun article ne correspond à votre recherche.</div>
+  } @else {
+    <div class="erp-table-wrapper">
+      <table class="erp-table">
+        <thead>
+          <tr>
+            <th>Article</th>
+            <th>Type</th>
+            <th>Quantité</th>
+            <th>Seuil</th>
+            <th>Coût unitaire</th>
+            <th>Valeur</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr [class.is-low]="isLow(item)">
+              <td>
+                <div class="erp-name">{{ item.name }}</div>
+                @if (item.sku) {
+                  <div class="erp-muted">SKU : {{ item.sku }}</div>
+                }
+              </td>
+
+              <td>
+                <span
+                  class="erp-badge"
+                  [class.raw]="item.type === 'RAW_MATERIAL'"
+                  [class.finished]="item.type === 'FINISHED'"
+                >
+                  {{ typeLabel(item.type) }}
+                </span>
+              </td>
+
+              <td>
+                <strong>{{ item.quantity }}</strong> {{ item.unit }}
+                @if (isLow(item)) {
+                  <div class="erp-muted">⚠ Seuil atteint</div>
+                }
+              </td>
+
+              <td>{{ item.minQuantity }} {{ item.unit }}</td>
+
+              <td>{{ item.unitCost | number:'1.2-2' }} TND</td>
+
+              <td>
+                {{ item.quantity * item.unitCost | number:'1.2-2' }} TND
+              </td>
+
+              <td>
+                <div class="erp-actions">
+                  <button
+                    type="button"
+                    class="erp-btn small"
+                    (click)="openMovements(item)"
+                  >
+                    Mouvement
+                  </button>
+
+                  <button
+                    type="button"
+                    class="erp-btn small ghost"
+                    (click)="openEdit(item)"
+                  >
+                    Modifier
+                  </button>
+
+                  <button
+                    type="button"
+                    class="erp-btn small danger"
+                    (click)="deleteItem(item)"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</section>
+
+<!-- MODAL FORMULAIRE -->
+@if (showForm()) {
+  <div class="erp-modal-overlay" (click)="closeForm()">
+    <div
+      class="erp-modal"
+      role="dialog"
+      aria-modal="true"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="erp-modal-header">
+        <h3>
+          {{ editingId() === null ? 'Nouvel article' : 'Modifier l\'article' }}
+        </h3>
+        <button
+          type="button"
+          class="erp-modal-close"
+          aria-label="Fermer"
+          (click)="closeForm()"
+        >✕</button>
+      </div>
+
+      <div class="erp-modal-body">
+        <div class="erp-field">
+          <label for="stock-name">Nom de l'article</label>
+          <input id="stock-name" type="text" [(ngModel)]="form.name" name="name">
+        </div>
+
+        <div class="erp-grid-2">
+          <div class="erp-field">
+            <label for="stock-sku">SKU / Référence</label>
+            <input id="stock-sku" type="text" [(ngModel)]="form.sku" name="sku">
+          </div>
+
+          <div class="erp-field">
+            <label for="stock-unit">Unité</label>
+            <input id="stock-unit" type="text" [(ngModel)]="form.unit" name="unit">
+          </div>
+        </div>
+
+        <div class="erp-field">
+          <label for="stock-type">Type</label>
+          <select id="stock-type" [(ngModel)]="form.type" name="type">
+            <option value="RAW_MATERIAL">Matière première</option>
+            <option value="FINISHED">Produit fini</option>
+          </select>
+        </div>
+
+        <div class="erp-grid-3">
+          <div class="erp-field">
+            <label for="stock-qty">Quantité</label>
+            <input
+              id="stock-qty"
+              type="number"
+              min="0"
+              step="0.1"
+              [(ngModel)]="form.quantity"
+              name="quantity"
+              [disabled]="editingId() !== null"
+            >
+          </div>
+
+          <div class="erp-field">
+            <label for="stock-min">Seuil d'alerte</label>
+            <input id="stock-min" type="number" min="0" step="0.1" [(ngModel)]="form.minQuantity" name="minQuantity">
+          </div>
+
+          <div class="erp-field">
+            <label for="stock-cost">Coût unitaire (TND)</label>
+            <input id="stock-cost" type="number" min="0" step="0.01" [(ngModel)]="form.unitCost" name="unitCost">
+          </div>
+        </div>
+
+        @if (editingId() !== null) {
+          <p class="erp-muted">
+            La quantité se modifie via un « Mouvement » afin de conserver l'historique.
+          </p>
+        }
+      </div>
+
+      <div class="erp-modal-footer">
+        <button type="button" class="erp-btn ghost" (click)="closeForm()">Annuler</button>
+        <button
+          type="button"
+          class="erp-btn primary"
+          [disabled]="saving() || !form.name.trim()"
+          (click)="saveItem()"
+        >
+          {{ saving() ? 'Enregistrement...' : 'Enregistrer' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL MOUVEMENTS -->
+@if (movementItem(); as item) {
+  <div class="erp-modal-overlay" (click)="closeMovements()">
+    <div
+      class="erp-modal wide"
+      role="dialog"
+      aria-modal="true"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="erp-modal-header">
+        <div>
+          <p class="erp-eyebrow">MOUVEMENTS DE STOCK</p>
+          <h3>{{ item.name }}</h3>
+        </div>
+        <button
+          type="button"
+          class="erp-modal-close"
+          aria-label="Fermer"
+          (click)="closeMovements()"
+        >✕</button>
+      </div>
+
+      <div class="erp-modal-body">
+
+        <p class="erp-muted">
+          Stock actuel : <strong>{{ item.quantity }} {{ item.unit }}</strong>
+        </p>
+
+        <div class="erp-grid-3">
+          <div class="erp-field">
+            <label for="mv-type">Type</label>
+            <select id="mv-type" [(ngModel)]="movementForm.type" name="mvType">
+              <option value="IN">Entrée</option>
+              <option value="OUT">Sortie</option>
+              <option value="ADJUST">Ajustement (valeur cible)</option>
+            </select>
+          </div>
+
+          <div class="erp-field">
+            <label for="mv-qty">
+              {{ movementForm.type === 'ADJUST' ? 'Nouvelle quantité' : 'Quantité' }}
+            </label>
+            <input id="mv-qty" type="number" min="0" step="0.1" [(ngModel)]="movementForm.quantity" name="mvQty">
+          </div>
+
+          <div class="erp-field">
+            <label for="mv-reason">Motif</label>
+            <input id="mv-reason" type="text" [(ngModel)]="movementForm.reason" name="mvReason">
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="erp-btn primary"
+          [disabled]="saving()"
+          (click)="submitMovement()"
+        >
+          {{ saving() ? 'Enregistrement...' : 'Enregistrer le mouvement' }}
+        </button>
+
+        <h4 style="margin:22px 0 10px; font-family:Georgia,serif;">Historique récent</h4>
+
+        @if (movementsLoading()) {
+          <p class="erp-muted">Chargement...</p>
+        } @else if (movements().length === 0) {
+          <p class="erp-muted">Aucun mouvement enregistré.</p>
+        } @else {
+          <div class="erp-table-wrapper">
+            <table class="erp-table" style="min-width:0;">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Variation</th>
+                  <th>Motif</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (mv of movements(); track mv.id) {
+                  <tr>
+                    <td>{{ mv.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+                    <td>{{ movementLabel(mv.type) }}</td>
+                    <td>
+                      <span
+                        class="erp-badge"
+                        [class.success]="mv.quantity > 0"
+                        [class.danger]="mv.quantity < 0"
+                      >
+                        {{ mv.quantity > 0 ? '+' : '' }}{{ mv.quantity }}
+                      </span>
+                    </td>
+                    <td>{{ mv.reason || '—' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+
+      <div class="erp-modal-footer">
+        <button type="button" class="erp-btn ghost" (click)="closeMovements()">Fermer</button>
+      </div>
+    </div>
+  </div>
+}

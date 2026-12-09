@@ -1,0 +1,240 @@
+
+<section class="checkout-page container">
+
+  <div class="checkout-heading">
+    <span>FINALISER VOTRE COMMANDE</span>
+    <h1>Passer la commande 🛍️</h1>
+    <p>Encore quelques informations et vos douceurs arrivent !</p>
+  </div>
+
+  @if (cartService.items().length === 0) {
+
+    <div class="empty-checkout">
+      <h2>Votre panier est vide</h2>
+      <p>Ajoutez des desserts avant de passer commande.</p>
+      <a routerLink="/" class="back-link">
+        Découvrir les desserts
+      </a>
+    </div>
+
+  } @else {
+
+    <div class="checkout-layout">
+
+      <form
+        #checkoutForm="ngForm"
+        (ngSubmit)="submitOrder(checkoutForm)"
+        class="checkout-form"
+      >
+
+        <h2>Informations personnelles</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">Prénom *</label>
+            <input
+              id="firstName"
+              type="text"
+              name="firstName"
+              [(ngModel)]="customer.firstName"
+              required
+              placeholder="Votre prénom"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Nom *</label>
+            <input
+              id="lastName"
+              type="text"
+              name="lastName"
+              [(ngModel)]="customer.lastName"
+              required
+              placeholder="Votre nom"
+            >
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Téléphone *</label>
+            <input
+              id="phone"
+              type="tel"
+              name="phone"
+              [(ngModel)]="customer.phone"
+              required
+              minlength="8"
+              placeholder="Ex : 20123456"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              [(ngModel)]="customer.email"
+              required
+              email
+              placeholder="exemple@email.com"
+            >
+          </div>
+        </div>
+
+        <h2>Adresse de livraison</h2>
+
+        <div class="form-group">
+          <label for="address">Adresse complète *</label>
+          <input
+            id="address"
+            type="text"
+            name="address"
+            [(ngModel)]="customer.address"
+            required
+            placeholder="Rue, numéro, résidence..."
+          >
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">Ville *</label>
+            <input
+              id="city"
+              type="text"
+              name="city"
+              [(ngModel)]="customer.city"
+              required
+              placeholder="Votre ville"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="governorate">Gouvernorat *</label>
+            <select
+              id="governorate"
+              name="governorate"
+              [(ngModel)]="customer.governorate"
+              required
+            >
+              <option value="">Choisir un gouvernorat</option>
+              <option value="Tunis">Tunis</option>
+              <option value="Ariana">Ariana</option>
+              <option value="Ben Arous">Ben Arous</option>
+              <option value="Manouba">Manouba</option>
+              <option value="Nabeul">Nabeul</option>
+              <option value="Zaghouan">Zaghouan</option>
+              <option value="Bizerte">Bizerte</option>
+              <option value="Béja">Béja</option>
+              <option value="Jendouba">Jendouba</option>
+              <option value="Le Kef">Le Kef</option>
+              <option value="Siliana">Siliana</option>
+              <option value="Sousse">Sousse</option>
+              <option value="Monastir">Monastir</option>
+              <option value="Mahdia">Mahdia</option>
+              <option value="Sfax">Sfax</option>
+              <option value="Kairouan">Kairouan</option>
+              <option value="Kasserine">Kasserine</option>
+              <option value="Sidi Bouzid">Sidi Bouzid</option>
+              <option value="Gabès">Gabès</option>
+              <option value="Médenine">Médenine</option>
+              <option value="Tataouine">Tataouine</option>
+              <option value="Gafsa">Gafsa</option>
+              <option value="Tozeur">Tozeur</option>
+              <option value="Kébili">Kébili</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="postalCode">Code postal</label>
+          <input
+            id="postalCode"
+            type="text"
+            name="postalCode"
+            [(ngModel)]="customer.postalCode"
+            placeholder="Ex : 1000"
+          >
+        </div>
+
+        <h2>Mode de paiement</h2>
+
+        <div class="payment-option">
+          <label>
+            <input
+              type="radio"
+              name="paymentMethod"
+              [(ngModel)]="customer.paymentMethod"
+              value="cash"
+            >
+            💵 Paiement à la livraison
+          </label>
+        </div>
+
+        <div class="payment-option">
+          <label>
+            <input
+              type="radio"
+              name="paymentMethod"
+              [(ngModel)]="customer.paymentMethod"
+              value="card"
+              disabled
+            >
+            💳 Carte bancaire (bientôt disponible)
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          class="place-order-btn"
+          [disabled]="checkoutForm.invalid || submitting()"
+        >
+@if (errorMessage()) {
+  <p class="checkout-error" role="alert">
+    ⚠️ {{ errorMessage() }}
+  </p>
+}
+
+          {{ submitting() ? 'Traitement...' : 'Confirmer la commande' }}
+        </button>
+
+      </form>
+
+      <aside class="order-summary">
+        <h2>Votre commande</h2>
+
+        @for (item of cartService.items(); track item.product.id) {
+          <div class="summary-product">
+            <img
+              [src]="item.product.image || 'https://placehold.co/100x100?text=Dessert'"
+              [alt]="item.product.name"
+            >
+
+            <div class="summary-details">
+              <strong>{{ item.product.name }}</strong>
+              <small>Quantité : {{ item.quantity }}</small>
+            </div>
+
+            <span>
+              {{ (item.product.price * item.quantity).toFixed(2) }} TND
+            </span>
+          </div>
+        }
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong>
+            {{ cartService.totalPrice().toFixed(2) }} TND
+          </strong>
+        </div>
+
+        <a routerLink="/cart" class="edit-cart-link">
+          ← Modifier mon panier
+        </a>
+      </aside>
+
+    </div>
+  }
+
+</section>

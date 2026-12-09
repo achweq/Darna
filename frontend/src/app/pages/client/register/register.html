@@ -1,0 +1,126 @@
+
+<section class="register-page">
+  <div class="register-container">
+
+    <div class="register-visual">
+      <span class="visual-label">DARNA MARKET ✦</span>
+
+      <div class="visual-content">
+        <span>LE GOÛT AUTHENTIQUE DE LA TUNISIE</span>
+        <h1>Chaque douceur commence par une belle histoire.</h1>
+        <p>
+          Rejoignez DarnaMarket pour suivre vos commandes
+          et découvrir nos pâtisseries traditionnelles préférées.
+        </p>
+      </div>
+    </div>
+
+    <div class="register-form-side">
+      <div class="register-form-wrapper">
+
+        <a routerLink="/" class="back-link">
+          ← Retour à l'accueil
+        </a>
+
+        <span class="form-label">BIENVENUE CHEZ DARNA MARKET</span>
+
+        <h2>Créer mon compte</h2>
+
+        <p class="form-subtitle">
+          Inscrivez-vous pour profiter de votre espace gourmand.
+        </p>
+
+        @if (errorMessage()) {
+          <div class="error-message" role="alert">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <form (ngSubmit)="register()" #registerForm="ngForm">
+
+          <div class="form-group">
+            <label for="name">Nom complet</label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              [(ngModel)]="name"
+              placeholder="Votre nom complet"
+              autocomplete="name"
+              maxlength="100"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">Adresse email</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="exemple@email.com"
+              autocomplete="email"
+              maxlength="254"
+              required
+              email
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mot de passe</label>
+
+            <div class="password-field">
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="password"
+                placeholder="Minimum 8 caractères"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+
+              <button
+                type="button"
+                (click)="togglePassword()"
+                [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+              >
+                {{ showPassword() ? 'Masquer' : 'Afficher' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirmer le mot de passe</label>
+            <input
+              id="confirmPassword"
+              [type]="showPassword() ? 'text' : 'password'"
+              name="confirmPassword"
+              [(ngModel)]="confirmPassword"
+              placeholder="Confirmez votre mot de passe"
+              autocomplete="new-password"
+              required
+            >
+          </div>
+
+          <button
+            type="submit"
+            class="register-button"
+            [disabled]="loading() || registerForm.invalid"
+          >
+            {{ loading() ? 'Création en cours...' : 'Créer mon compte →' }}
+          </button>
+        </form>
+
+        <p class="login-link">
+          Vous avez déjà un compte ?
+          <a routerLink="/client/login">Se connecter</a>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</section>

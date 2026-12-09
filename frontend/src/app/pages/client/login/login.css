@@ -1,0 +1,199 @@
+
+.client-login-page {
+  min-height: 100vh;
+  background: #FDF9F4;
+}
+
+.client-login-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.login-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 55px 65px;
+  color: white;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(65, 35, 38, 0.15),
+      rgba(65, 35, 38, 0.8)
+    ),
+    url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200')
+      center / cover no-repeat;
+}
+
+.visual-logo {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.visual-content {
+  max-width: 520px;
+}
+
+.visual-content > span {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.visual-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 4vw, 56px);
+  margin: 20px 0;
+}
+
+.visual-content p {
+  line-height: 1.9;
+  color: #F6E9DC;
+}
+
+.login-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 35px;
+}
+
+.login-form-wrapper {
+  width: 100%;
+  max-width: 440px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 45px;
+  color: #C0673F;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.form-label {
+  color: #C97F86;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.login-form-wrapper h2 {
+  font-family: Georgia, serif;
+  color: #4A2C20;
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.form-subtitle {
+  color: #8A736A;
+  margin-bottom: 35px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #5A3C31;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid #E7DCD6;
+  border-radius: 12px;
+  background: white;
+  outline: none;
+  color: #4A2C20;
+}
+
+.form-group input:focus {
+  border-color: #C97F86;
+  box-shadow: 0 0 0 4px rgba(214, 154, 167, 0.12);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 95px;
+}
+
+.password-field button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #C0673F;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.login-button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #C97F86;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-button:hover:not(:disabled) {
+  background: #B0522E;
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 28px;
+  color: #8A736A;
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #C0673F;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.error-message {
+  padding: 14px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: #fff0f0;
+  color: #ae4545;
+}
+
+@media (max-width: 850px) {
+  .client-login-container {
+    grid-template-columns: 1fr;
+  }
+
+  .login-visual {
+    min-height: 300px;
+    padding: 35px;
+  }
+
+  .visual-content h1 {
+    font-size: 32px;
+  }
+
+  .login-form-side {
+    padding: 45px 20px;
+  }
+}

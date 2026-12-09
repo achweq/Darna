@@ -1,0 +1,110 @@
+
+<section class="product-details-section container py-5">
+
+  @if (loading()) {
+    <div class="text-center py-5">
+      <p>Chargement du dessert...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="alert alert-danger text-center">
+      {{ errorMessage() }}
+    </div>
+  } @else if (product(); as item) {
+
+    <div class="row align-items-center g-5">
+
+      <!-- IMAGE DU PRODUIT -->
+      <div class="col-md-6">
+        <div class="product-image-box">
+          <img
+            [src]="item.image"
+            [alt]="item.name"
+            class="product-image"
+          />
+        </div>
+      </div>
+
+      <!-- INFORMATIONS -->
+      <div class="col-md-6">
+        <div class="product-info">
+
+          <span class="product-category">
+            {{ item.category.name }}
+          </span>
+
+          <h1>{{ item.name }}</h1>
+
+          <p class="product-description">
+            {{ item.description }}
+          </p>
+
+          <h2 class="product-price">
+            {{ item.price }} TND
+          </h2>
+
+          <!-- QUANTITÉ -->
+          <div class="quantity-box">
+            <label>Quantité</label>
+
+            <div class="quantity-controls">
+              <button
+                type="button"
+                (click)="decreaseQuantity()"
+                [disabled]="quantity() <= 1"
+              >
+                −
+              </button>
+
+              <span>{{ quantity() }}</span>
+
+              <button
+                type="button"
+                (click)="increaseQuantity()"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <!-- PRIX TOTAL -->
+          <p class="product-description">
+            Total :
+            <strong>
+              {{ (item.price * quantity()).toFixed(2) }} TND
+            </strong>
+          </p>
+
+          <!-- AJOUTER AU PANIER -->
+          <button
+            type="button"
+            class="add-cart-btn"
+            [disabled]="!item.available"
+            (click)="addToCart()"
+          >
+            {{ item.available ? 'Ajouter au panier 🛒' : 'Indisponible' }}
+          </button>
+
+          <!-- NOTIFICATION -->
+          @if (notification()) {
+            <div class="alert alert-success mt-3">
+              <p class="mb-2">
+                ✓ {{ notification() }}
+              </p>
+
+              <a routerLink="/cart">
+                Voir le panier 🛒
+              </a>
+            </div>
+          }
+
+          <p class="delivery-note">
+            Préparé avec amour, livré avec douceur.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  }
+
+</section>

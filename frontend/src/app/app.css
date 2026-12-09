@@ -1,0 +1,420 @@
+
+:host {
+  display: block;
+}
+
+.sweet-navbar {
+  background: #FBF5EC;
+  padding: 22px 0;
+}
+
+.logo {
+  color: #4A2C20;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #C0673F;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #4A2C20;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: #C0673F;
+}
+
+.hero {
+  background: #F6E9DC;
+  padding: 85px 0;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.subtitle {
+  color: #B05A34;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: 53px;
+  color: #4A2C20;
+  margin: 22px 0;
+}
+
+.hero p {
+  max-width: 470px;
+  color: #6E5850;
+  line-height: 1.8;
+}
+
+.sweet-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 30px;
+  border-radius: 30px;
+  background: #4A2C20;
+  color: white;
+  text-decoration: none;
+}
+
+.sweet-btn:hover {
+  background: #A04D2E;
+}
+
+.hero-image {
+  flex: 1;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 180px 180px 20px 20px;
+}
+
+.products-section {
+  padding-top: 90px;
+  padding-bottom: 100px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading span {
+  color: #C0673F;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: #7C655C;
+}
+
+.product-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0 8px 30px rgba(74, 44, 32, 0.07);
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 24px;
+}
+
+.product-info h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.product-info p {
+  color: #7C655C;
+  font-size: 14px;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-bottom strong {
+  color: #4A2C20;
+  font-size: 20px;
+}
+
+.product-bottom button {
+  background: #F3E1DA;
+  color: #4A2C20;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 17px;
+  cursor: pointer;
+}
+
+.product-bottom button:hover {
+  background: #E4B8B0;
+}
+
+.about-section {
+  background: #F6E9DC;
+  padding: 70px 20px;
+}
+
+.about-section h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+}
+
+.about-section p {
+  color: #6E5850;
+  max-width: 550px;
+  margin: 20px auto;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #4A2C20;
+  color: white;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .sweet-navbar .container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .hero {
+    padding: 45px 0;
+  }
+
+  .hero-content {
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero-image {
+    width: 100%;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+}
+
+/* =====================================
+   DARNA MARKET — FOOTER PREMIUM
+===================================== */
+
+.sweet-footer {
+  background: #3E2318;
+  color: #FBF5EC;
+  padding: 80px 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 50px;
+  padding-bottom: 65px;
+}
+
+.footer-brand h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.footer-brand h2 span {
+  color: #D9B25F;
+}
+
+.footer-brand p {
+  max-width: 300px;
+  color: #EAD8CF;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.footer-social {
+  margin-top: 25px;
+  color: #D9B25F;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footer-column h3 {
+  font-family: Georgia, serif;
+  color: #ffffff;
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+
+.footer-column a {
+  color: #EAD8CF;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #E0C070;
+}
+
+.footer-column p {
+  color: #EAD8CF;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding: 25px 0;
+}
+
+.footer-bottom p {
+  color: #EAD8CF;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* TABLETTE */
+
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+  .sweet-footer {
+    padding-top: 55px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-bottom: 40px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =====================================
+   DARNA MARKET — NAVBAR RESPONSIVE
+===================================== */
+
+.sweet-navbar {
+  width: 100%;
+}
+
+.sweet-navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.nav-links a {
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+@media (max-width: 992px) {
+  .sweet-navbar .container {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .sweet-navbar {
+    padding: 16px 0;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 12px 18px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,59 @@
+
+<section class="confirmation-page">
+  <div class="confirmation-card">
+
+    <div class="success-icon">
+      ✓
+    </div>
+
+    @if (orderId !== null) {
+      <p class="eyebrow">DARNA MARKET · COMMANDE CONFIRMÉE</p>
+
+      <h1>Merci pour votre commande !</h1>
+
+      <p class="description">
+        Votre commande a été enregistrée avec succès.
+        Notre équipe va préparer vos douceurs avec soin.
+      </p>
+
+      <div class="order-details">
+        <div class="detail-row">
+          <span>Numéro de commande</span>
+          <strong>#{{ orderId }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Montant total</span>
+          <strong>{{ orderTotal?.toFixed(2) }} TND</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Statut</span>
+          <span class="status">En attente de confirmation</span>
+        </div>
+
+        <div class="detail-row">
+          <span>Paiement</span>
+          <strong>À la livraison</strong>
+        </div>
+      </div>
+
+      <p class="thank-you">
+        Merci de votre confiance ! ♡
+      </p>
+
+    } @else {
+      <h1>Aucune commande à afficher</h1>
+
+      <p class="description">
+        Passez une commande pour retrouver ici
+        votre confirmation.
+      </p>
+    }
+
+    <a routerLink="/" class="home-btn">
+      Retour à l'accueil
+    </a>
+
+  </div>
+</section>

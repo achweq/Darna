@@ -1,0 +1,80 @@
+
+/* MODULE RAPPORTS & ANALYTICS — complète le socle global .erp-* */
+
+:host {
+  display: block;
+}
+
+.erp-cards {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.erp-charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.erp-chart-box {
+  background: #fff;
+  border: 1px solid #EADFD3;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 10px 26px rgba(74, 44, 32, 0.05);
+}
+
+.erp-chart-box.full {
+  margin-bottom: 22px;
+}
+
+.erp-chart-box h3 {
+  margin: 0 0 16px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  color: #4A2C20;
+}
+
+.erp-canvas-wrap {
+  position: relative;
+  height: 280px;
+}
+
+.erp-prod {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.erp-prod img {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.erp-bar-cell {
+  width: 180px;
+}
+
+.erp-bar-track {
+  display: block;
+  height: 8px;
+  background: #F3E1DA;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.erp-bar-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #C9A24B, #C0673F);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+@media (max-width: 900px) {
+  .erp-charts {
+    grid-template-columns: 1fr;
+  }
+}

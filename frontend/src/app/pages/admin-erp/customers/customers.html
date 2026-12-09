@@ -1,0 +1,312 @@
+
+<section class="erp-module">
+
+  <!-- EN-TÊTE -->
+  <div class="erp-head">
+    <div>
+      <p class="erp-eyebrow">ERP · CLIENTS &amp; CRM</p>
+      <h2>Clients</h2>
+      <p class="erp-sub">
+        Consultez vos clients, leur historique de commandes et leurs factures.
+      </p>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="erp-cards">
+    <div class="erp-card">
+      <span>Clients</span>
+      <strong>{{ customers().length }}</strong>
+    </div>
+
+    <div class="erp-card">
+      <span>Clients actifs</span>
+      <strong>{{ activeCount() }}</strong>
+    </div>
+
+    <div class="erp-card">
+      <span>Chiffre d'affaires cumulé</span>
+      <strong>{{ revenueTotal() | number:'1.2-2' }} TND</strong>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="erp-error" role="alert">{{ errorMessage() }}</div>
+  }
+
+  <!-- BARRE D'OUTILS -->
+  <div class="erp-toolbar">
+    <input
+      type="search"
+      class="erp-input grow"
+      placeholder="Rechercher par nom, email ou téléphone..."
+      [value]="search()"
+      (input)="onSearch($any($event.target).value)"
+    >
+  </div>
+
+  <!-- TABLEAU -->
+  @if (loading()) {
+    <div class="erp-empty">Chargement des clients...</div>
+  } @else if (customers().length === 0) {
+    <div class="erp-empty">Aucun client ne correspond à votre recherche.</div>
+  } @else {
+    <div class="erp-table-wrapper">
+      <table class="erp-table">
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Téléphone</th>
+            <th>Commandes</th>
+            <th>Total dépensé</th>
+            <th>Dernier achat</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (customer of customers(); track customer.id) {
+            <tr [class.is-inactive]="!customer.isActive">
+              <td>
+                <div class="erp-name">{{ customer.name }}</div>
+                <div class="erp-muted">{{ customer.email }}</div>
+              </td>
+
+              <td>{{ customer.phone || '—' }}</td>
+
+              <td>{{ customer.ordersCount }}</td>
+
+              <td>{{ customer.totalSpent | number:'1.2-2' }} TND</td>
+
+              <td>
+                {{ customer.lastOrderAt ? (customer.lastOrderAt | date:'dd/MM/yyyy') : '—' }}
+              </td>
+
+              <td>
+                <span
+                  class="erp-badge"
+                  [class.success]="customer.isActive"
+                  [class.muted]="!customer.isActive"
+                >
+                  {{ customer.isActive ? 'Actif' : 'Inactif' }}
+                </span>
+              </td>
+
+              <td>
+                <div class="erp-actions">
+                  <button
+                    type="button"
+                    class="erp-btn small"
+                    (click)="openDetail(customer)"
+                  >
+                    Fiche
+                  </button>
+
+                  <button
+                    type="button"
+                    class="erp-btn small ghost"
+                    (click)="openEdit(customer)"
+                  >
+                    Modifier
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</section>
+
+<!-- MODAL ÉDITION CRM -->
+@if (editing(); as customer) {
+  <div class="erp-modal-overlay" (click)="closeEdit()">
+    <div
+      class="erp-modal"
+      role="dialog"
+      aria-modal="true"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="erp-modal-header">
+        <div>
+          <p class="erp-eyebrow">FICHE CRM</p>
+          <h3>{{ customer.name }}</h3>
+        </div>
+        <button
+          type="button"
+          class="erp-modal-close"
+          aria-label="Fermer"
+          (click)="closeEdit()"
+        >✕</button>
+      </div>
+
+      <div class="erp-modal-body">
+        <div class="erp-field">
+          <label for="crm-phone">Téléphone</label>
+          <input id="crm-phone" type="text" [(ngModel)]="form.phone" name="phone">
+        </div>
+
+        <div class="erp-field">
+          <label for="crm-notes">Notes internes</label>
+          <textarea id="crm-notes" rows="3" [(ngModel)]="form.notes" name="notes"></textarea>
+        </div>
+
+        <label class="erp-toggle">
+          <input type="checkbox" [(ngModel)]="form.isActive" name="isActive">
+          Compte actif
+        </label>
+      </div>
+
+      <div class="erp-modal-footer">
+        <button type="button" class="erp-btn ghost" (click)="closeEdit()">Annuler</button>
+        <button
+          type="button"
+          class="erp-btn primary"
+          [disabled]="saving()"
+          (click)="saveCustomer()"
+        >
+          {{ saving() ? 'Enregistrement...' : 'Enregistrer' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL DÉTAIL CLIENT -->
+@if (detailLoading()) {
+  <div class="erp-modal-overlay">
+    <div class="erp-modal" role="dialog" aria-modal="true">
+      <div class="erp-modal-body">
+        <p class="erp-muted">Chargement de la fiche client...</p>
+      </div>
+    </div>
+  </div>
+}
+
+@if (detail(); as customer) {
+  <div class="erp-modal-overlay" (click)="closeDetail()">
+    <div
+      class="erp-modal wide"
+      role="dialog"
+      aria-modal="true"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="erp-modal-header">
+        <div>
+          <p class="erp-eyebrow">FICHE CLIENT</p>
+          <h3>{{ customer.name }}</h3>
+        </div>
+        <button
+          type="button"
+          class="erp-modal-close"
+          aria-label="Fermer"
+          (click)="closeDetail()"
+        >✕</button>
+      </div>
+
+      <div class="erp-modal-body">
+
+        <div class="erp-customer-meta">
+          <div>
+            <span class="erp-muted">Email</span>
+            <strong>{{ customer.email }}</strong>
+          </div>
+          <div>
+            <span class="erp-muted">Téléphone</span>
+            <strong>{{ customer.phone || '—' }}</strong>
+          </div>
+          <div>
+            <span class="erp-muted">Client depuis</span>
+            <strong>{{ customer.createdAt | date:'dd/MM/yyyy' }}</strong>
+          </div>
+          <div>
+            <span class="erp-muted">Statut</span>
+            <span
+              class="erp-badge"
+              [class.success]="customer.isActive"
+              [class.muted]="!customer.isActive"
+            >
+              {{ customer.isActive ? 'Actif' : 'Inactif' }}
+            </span>
+          </div>
+        </div>
+
+        @if (customer.notes) {
+          <div class="erp-note">
+            <span class="erp-muted">Notes internes</span>
+            <p>{{ customer.notes }}</p>
+          </div>
+        }
+
+        <!-- COMMANDES -->
+        <h4 class="erp-section-title">Commandes ({{ customer.orders.length }})</h4>
+
+        @if (customer.orders.length === 0) {
+          <p class="erp-muted">Aucune commande.</p>
+        } @else {
+          <div class="erp-table-wrapper">
+            <table class="erp-table" style="min-width:0;">
+              <thead>
+                <tr>
+                  <th>N°</th>
+                  <th>Date</th>
+                  <th>Articles</th>
+                  <th>Total</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (order of customer.orders; track order.id) {
+                  <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.createdAt | date:'dd/MM/yyyy' }}</td>
+                    <td>{{ order.items.length }}</td>
+                    <td>{{ order.total | number:'1.2-2' }} TND</td>
+                    <td>{{ orderStatusLabel(order.status) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+
+        <!-- FACTURES -->
+        <h4 class="erp-section-title">Factures ({{ customer.invoices.length }})</h4>
+
+        @if (customer.invoices.length === 0) {
+          <p class="erp-muted">Aucune facture.</p>
+        } @else {
+          <div class="erp-table-wrapper">
+            <table class="erp-table" style="min-width:0;">
+              <thead>
+                <tr>
+                  <th>Numéro</th>
+                  <th>Émise le</th>
+                  <th>Total</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (invoice of customer.invoices; track invoice.id) {
+                  <tr>
+                    <td>{{ invoice.number }}</td>
+                    <td>{{ invoice.issuedAt | date:'dd/MM/yyyy' }}</td>
+                    <td>{{ invoice.total | number:'1.2-2' }} TND</td>
+                    <td>{{ invoiceStatusLabel(invoice.status) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+
+      <div class="erp-modal-footer">
+        <button type="button" class="erp-btn ghost" (click)="closeDetail()">Fermer</button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,23 @@
+
+/* MODULE STOCK & INVENTAIRE — ajustements locaux (s'appuie sur .erp-* global) */
+
+:host {
+  display: block;
+}
+
+.erp-table td strong {
+  color: #4A2C20;
+}
+
+.erp-table tr.is-low td:first-child {
+  box-shadow: inset 3px 0 0 #C0673F;
+}
+
+.erp-muted {
+  font-size: 12px;
+  color: #8A7360;
+}
+
+.erp-table-wrapper table.erp-table td .erp-badge {
+  white-space: nowrap;
+}

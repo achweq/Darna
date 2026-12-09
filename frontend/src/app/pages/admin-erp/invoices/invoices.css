@@ -1,0 +1,128 @@
+
+/* MODULE FACTURATION & PAIEMENTS — complète le socle global .erp-* */
+
+:host {
+  display: block;
+}
+
+.erp-section-title {
+  margin: 22px 0 10px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  color: #4A2C20;
+}
+
+/* Lignes de facturation */
+.erp-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.erp-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.erp-line .erp-input {
+  padding: 9px 12px;
+}
+
+.erp-line .qty {
+  width: 80px;
+  flex: 0 0 80px;
+}
+
+.erp-line .price {
+  width: 130px;
+  flex: 0 0 130px;
+}
+
+.erp-line-total {
+  min-width: 110px;
+  text-align: right;
+  font-weight: 700;
+  color: #4A2C20;
+  white-space: nowrap;
+}
+
+/* Totaux */
+.erp-totals {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: #FBF5EC;
+  border: 1px solid #EADFD3;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.erp-totals > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #6B5346;
+}
+
+.erp-totals > div.grand {
+  padding-top: 10px;
+  border-top: 1px solid #EADFD3;
+  font-size: 17px;
+  color: #4A2C20;
+}
+
+.erp-totals strong {
+  color: #4A2C20;
+}
+
+/* Fiche facture */
+.erp-invoice-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin-bottom: 16px;
+}
+
+.erp-invoice-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 14px;
+}
+
+/* Badges complémentaires */
+.erp-badge.muted {
+  background: #ECE5DD;
+  color: #6B5346;
+}
+
+/* Montants impayés */
+.erp-unpaid {
+  color: #B23A2E;
+  font-weight: 700;
+}
+
+/* Ligne en retard */
+.erp-table tr.is-overdue td:first-child {
+  box-shadow: inset 3px 0 0 #B23A2E;
+}
+
+@media (max-width: 640px) {
+  .erp-line {
+    flex-wrap: wrap;
+  }
+
+  .erp-line .qty,
+  .erp-line .price {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .erp-line-total {
+    min-width: auto;
+    text-align: left;
+  }
+}

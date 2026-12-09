@@ -1,0 +1,271 @@
+
+<!-- NOTIFICATION PANIER -->
+@if (notification()) {
+  <div class="cart-notification">
+    <span class="notification-icon">✓</span>
+
+    <div>
+      <strong>Produit ajouté au panier !</strong>
+      <p>{{ notification() }}</p>
+
+      <a routerLink="/cart" class="notification-link">
+        Voir le panier 🛒
+      </a>
+    </div>
+  </div>
+}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-content">
+
+    <div class="hero-text">
+      <span class="subtitle">SAVEURS DE TUNISIE</span>
+
+      <h1>
+        Les douceurs traditionnelles<br>
+        tunisiennes, à portée de main.
+      </h1>
+
+      <p>
+        Makroudh, baklawa, kaak warka, zlabia…
+        Découvrez le meilleur de la pâtisserie tunisienne,
+        préparée selon les traditions.
+      </p>
+
+      <a routerLink="/desserts" class="sweet-btn">
+        Découvrir nos douceurs
+      </a>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Tunisian%20traditional%20sweets%20makroudh%20baklawa%20and%20samsa%20arranged%20on%20a%20rustic%20wooden%20table%20with%20a%20glass%20of%20mint%20tea%20warm%20golden%20light%20elegant%20food%20photography&image_size=landscape_4_3"
+        alt="Assortiment de pâtisseries tunisiennes"
+      >
+    </div>
+
+  </div>
+</section>
+
+<!-- NOS CATÉGORIES -->
+<section class="categories-showcase container">
+
+  <div class="section-heading">
+    <span>EXPLOREZ NOS SAVEURS</span>
+    <h2>Une douceur pour chaque envie</h2>
+    <p>Choisissez votre univers gourmand préféré.</p>
+  </div>
+
+  <div class="category-showcase-grid">
+
+    @for (category of categories(); track category) {
+      @if (category !== 'Toutes') {
+
+        <a
+          class="category-showcase-card"
+          [routerLink]="['/desserts']"
+          [queryParams]="{ category: category }"
+        >
+          <div class="category-showcase-image">
+            @if (categoryImage(category); as image) {
+              <img
+                [src]="image"
+                [alt]="category"
+                loading="lazy"
+              >
+            }
+          </div>
+
+          <h3>{{ category }}</h3>
+          <span>Découvrir →</span>
+        </a>
+
+      }
+    }
+
+  </div>
+</section>
+
+<!-- NOS PRODUITS VEDETTES -->
+<section class="bestsellers-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>LA SÉLECTION DARNA MARKET</span>
+      <h2>Nos incontournables</h2>
+      <p>
+        Découvrez nos spécialités tunisiennes les plus appréciées.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      @for (product of bestSellers(); track product.id) {
+
+        <div class="col-12 col-sm-6 col-lg-3">
+
+          <div class="bestseller-card">
+
+            <a
+              [routerLink]="['/produit', product.id]"
+              class="bestseller-image"
+            >
+              <img
+                [src]="product.image"
+                [alt]="product.name"
+                loading="lazy"
+              >
+
+              <span class="bestseller-badge">
+                Notre sélection
+              </span>
+            </a>
+
+            <div class="bestseller-info">
+
+              <small>{{ product.category.name }}</small>
+
+              <h3>
+                <a [routerLink]="['/produit', product.id]">
+                  {{ product.name }}
+                </a>
+              </h3>
+
+              <div class="bestseller-bottom">
+
+                <strong>{{ product.price }} TND</strong>
+
+                <button
+                  type="button"
+                  [disabled]="!product.available"
+                  (click)="addToCart(product)"
+                >
+                  {{ product.available ? 'Ajouter +' : 'Indisponible' }}
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+    <div class="bestseller-footer">
+      <a routerLink="/desserts" class="bestseller-view-all">
+        Découvrir toutes nos douceurs
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- POURQUOI DARNA MARKET -->
+<section class="why-darnamarket">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>NOTRE PROMESSE</span>
+      <h2>Pourquoi choisir DarnaMarket ?</h2>
+      <p>
+        Une expérience pensée pour les amoureux des saveurs tunisiennes.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="why-card">
+          <div class="why-icon">🍯</div>
+          <h3>Recettes traditionnelles</h3>
+          <p>
+            Des spécialités préparées selon
+            les recettes authentiques de nos grands-mères.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="why-card">
+          <div class="why-icon">🌾</div>
+          <h3>Fait avec passion</h3>
+          <p>
+            Des douceurs imaginées pour
+            rendre chaque occasion spéciale.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="why-card">
+          <div class="why-icon">🛒</div>
+          <h3>Commande facile</h3>
+          <p>
+            Choisissez vos douceurs et
+            commandez en quelques clics.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="why-card">
+          <div class="why-icon">✨</div>
+          <h3>Saveurs d'ailleurs</h3>
+          <p>
+            Découvrez les produits qui
+            correspondent à vos envies.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="about" class="about-section">
+  <div class="container">
+
+    <div class="about-content">
+
+      <div class="about-image">
+        <img
+          src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Tunisian%20almond%20baklawa%20pastries%20prepared%20on%20a%20traditional%20kitchen%20counter%20warm%20cozy%20ambiance%20food%20photography&image_size=landscape_4_3"
+          alt="Préparation de pâtisseries tunisiennes"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="about-text">
+        <span class="about-label">NOTRE HISTOIRE</span>
+
+        <h2>Le savoir-faire tunisien au cœur de chaque douceur.</h2>
+
+        <p>
+          Bienvenue chez DarnaMarket, votre maison de la
+          pâtisserie traditionnelle tunisienne. Makroudh de
+          Kairouan, baklawa, kaak warka, zlabia… nous célébrons
+          les saveurs de notre patrimoine.
+        </p>
+
+        <p>
+          Notre ambition est simple : vous faire (re)découvrir
+          les douceurs qui accompagnent les plus beaux moments
+          de la vie, avec une commande agréable et rapide.
+        </p>
+
+        <a routerLink="/desserts" class="sweet-btn">
+          Découvrir nos créations
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
